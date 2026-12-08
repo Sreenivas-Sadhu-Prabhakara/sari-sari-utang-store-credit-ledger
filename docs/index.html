@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Sari-sari utang (store-credit) ledger app with credit limits and aging · Open MSME</title>
+<meta name="description" content="Free offline app for sari-sari stores: a page per customer for utang and bayad, a credit limit per person, receivables aging, GCash collect-request reminders you send yourself, and a safe-to-extend answer at the counter. All data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Sari-sari utang (store-credit) ledger with credit limits and aging">
+<meta property="og:description" content="Who owes what, how old it is, and whether it is safe to extend more utang — worked out at the counter, on the phone, offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">utang ledger</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Finance &amp; credit · Philippines</div>
+      <h1>Sari-sari utang ledger, with limits that actually hold</h1>
+      <p class="lede">The listahan says who took goods on utang. It does not say who is past their limit, which debt is two months old, or whether this next ₱200 is still safe. This app keeps the same book on the phone and answers those three questions at the counter &mdash; in whole centavos, offline, with nothing sent anywhere.</p>
+      <div class="who">
+        <span class="pill">Sari-sari stores and neighbourhood tindahan that sell on utang</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It is the listahan, kept properly. A page per customer, two kinds of line &mdash; <strong>utang</strong> (goods taken) and <strong>bayad</strong> (money received) &mdash; a running balance, and the date each line carries. An old notebook line can be entered today with its original date, so the aging is true from the first day you use it.</p>
+        <p>On top of that book it works out four things the notebook cannot:</p>
+        <ol class="steps">
+          <li><strong>Safe to extend?</strong> Type the amount of the sale being asked for and the answer comes back <strong>YES</strong>, <strong>CAREFUL</strong> or <strong>NO</strong>, with every reason spelled out in pesos and days. It is advice, not a lock: you can always save the line anyway, because you know the customer and the app does not.</li>
+          <li><strong>Credit limits.</strong> One limit per customer, or one limit for everybody from Settings. The page shows the room left, and flags <em>near limit</em>, <em>at limit</em> and <em>over limit</em> before the goods leave the shelf.</li>
+          <li><strong>Receivables aging.</strong> Payments are not tied to a particular line in a listahan, so the book settles the <strong>oldest utang first</strong> and ages what is left: 0&ndash;7, 8&ndash;15, 16&ndash;30, 31&ndash;60 and 61+ days. Short buckets, because sari-sari credit runs from one payday to the next, not on 30/60/90-day invoices.</li>
+          <li><strong>Collect-request reminders.</strong> The app writes a polite message naming the balance, the date of the oldest unpaid item and &mdash; if you entered one &mdash; your GCash number and account name, in Tagalog, English or Cebuano. <strong>You send it</strong>, from your own Messenger, Viber or SMS. The app sends nothing.</li>
+        </ol>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>The owner of a sari-sari store or neighbourhood tindahan who already extends utang and already keeps a notebook &mdash; and who has noticed that the notebook never says no. Built for a cheap phone, one hand, bright light and a queue at the counter: large numbers, no sign-up, no tutorial, works in aeroplane mode.</p>
+
+        <h2>A worked example</h2>
+        <p>Aling Nena has a ₱500.00 limit. The store&rsquo;s own rules are the defaults: utang is <em>overdue</em> after 15 days, new utang <em>stops</em> after 30 days, and a balance is flagged at 80% of the limit. Today is 8 December 2026.</p>
+        <table class="breakdown">
+          <tr><th>Date</th><th>Line</th><th class="num">Amount</th><th class="num">Balance</th></tr>
+          <tr><td>20 Nov 2026</td><td>Utang &mdash; rice, oil</td><td class="num">+₱150.00</td><td class="num">₱150.00</td></tr>
+          <tr><td>28 Nov 2026</td><td>Utang &mdash; load, eggs</td><td class="num">+₱80.00</td><td class="num">₱230.00</td></tr>
+          <tr><td>3 Dec 2026</td><td>Bayad &mdash; GCash</td><td class="num">&minus;₱100.00</td><td class="num">₱130.00</td></tr>
+          <tr class="total"><td>8 Dec 2026</td><td>Balance owed</td><td class="num"></td><td class="num">₱130.00</td></tr>
+        </table>
+        <p>The ₱100.00 bayad pays down the oldest utang first, so ₱50.00 of the 20 November line is still open and the whole 28 November line is still open. That is what gets aged:</p>
+        <table class="breakdown">
+          <tr><th>Bucket</th><th>What is in it</th><th class="num">Unpaid</th></tr>
+          <tr><td>0&ndash;7 days</td><td>&mdash;</td><td class="num">₱0.00</td></tr>
+          <tr><td>8&ndash;15 days</td><td>28 Nov, 10 days old</td><td class="num">₱80.00</td></tr>
+          <tr><td>16&ndash;30 days</td><td>20 Nov, 18 days old</td><td class="num">₱50.00</td></tr>
+          <tr class="total"><td>Total receivable</td><td>oldest unpaid: 18 days</td><td class="num">₱130.00</td></tr>
+        </table>
+        <p>Now she asks for ₱120.00 more. The balance after the sale would be ₱250.00 &mdash; half of her limit, so the limit is not the problem. But her oldest unpaid utang is 18 days old and the store&rsquo;s terms are 15 days, so the answer is:</p>
+        <p class="result-primary"><span class="k">Safe to extend ₱120.00?</span> <span class="v">CAREFUL</span> <span class="sub">Oldest unpaid utang is 18 days old. Your terms are 15 days. · Balance after this sale: ₱250.00 · Limit: ₱500.00</span></p>
+        <p>Had the sale been ₱400.00, the same screen would have said <strong>NO</strong>: <em>&ldquo;This sale goes ₱30.00 over the ₱500.00 limit. Most you can add now: ₱370.00.&rdquo;</em> And if you had earlier written her balance off as bad debt, it would say <strong>NO &mdash; on hold</strong>, whatever the numbers, until you lift the hold yourself.</p>
+
+        <h2>The rules it follows, and whose rules they are</h2>
+        <table class="breakdown">
+          <tr><th>Rule</th><th>Where it comes from</th><th>What the app does</th></tr>
+          <tr><td>Customer names, mobile numbers and what each person owes are personal information</td><td><strong>Data Privacy Act of 2012</strong> (Republic Act No. 10173)</td><td>Keeps everything on the one phone and sends it nowhere. A customer&rsquo;s own page can be shown or shared with them (<em>Share statement</em>), corrected, or deleted outright &mdash; deleting a customer erases their lines too. <em>Delete all data on this phone</em> wipes the book.</td></tr>
+          <tr><td>Reminders go to the debtor, privately</td><td>Same Act, and plain decency</td><td>Writes one message addressed to one customer and hands it to you. It never produces a public list of who owes, and never asks for money from someone whose balance is zero or who has paid ahead.</td></tr>
+          <tr><td>GCash is e-money, issued by an institution supervised by the <strong>Bangko Sentral ng Pilipinas</strong></td><td>BSP supervision of e-money issuers</td><td><strong>Collection only, and only as text.</strong> The app writes a message naming your own GCash number and account name so the customer can check who they are paying. It has no GCash integration, holds no funds, moves no money and makes no network call of any kind. If you also use the request feature inside your own GCash app, you type the amount there yourself.</td></tr>
+          <tr><td>Credit limit, 15-day terms, 30-day stop line, 80% warning, 3-day reminder gap</td><td><strong>Your store.</strong> None of these is a legal threshold</td><td>Every one is a field in Settings, with the defaults above. Change them to match how you run the counter; the verdicts and the aging follow your numbers, not ours.</td></tr>
+          <tr><td>Whether selling goods on store credit brings you under any lending or financing rule</td><td><em>Check current rules</em> &mdash; it depends on how you do it</td><td>The app charges no interest, calculates none, and has no field for one. It records goods taken and money received, nothing else. If you plan to charge interest or fees, ask the SEC or a lawyer first.</td></tr>
+        </table>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/sari-sari-utang-store-credit-ledger.git
+cd sari-sari-utang-store-credit-ledger
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # every ledger, aging, verdict and reminder rule
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build web --release # the same app in a browser</code></pre>
+        <p>Android and web are set up in the repo; iOS is not &mdash; <code>flutter create --platforms=ios .</code> adds it, and nothing in the app is Android-specific.</p>
+        <p>The app asks for no permissions. If the phone refuses to give it storage, the book still opens and still adds up &mdash; it just cannot be kept, and the first screen says so instead of pretending the line is safe.</p>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the phone, holding your settings, your customers and their lines. That is all there is: no account, no server, no sync, no analytics, no ads.</p>
+        <p>Because the book exists only on the phone, export it now and then. Settings gives you every line as CSV &mdash; <code>date,customer,phone,type,amount_php,signed_php,note</code> &mdash; to copy or share to yourself. Text typed by a customer that a spreadsheet would run as a formula is escaped, so the export cannot execute anything when you open it.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Safe to extend?</h3>
+          <p>Type the amount being asked for. YES, CAREFUL or NO, with every reason in pesos and days, and the room left under the limit.</p>
+        </div>
+        <div class="feat">
+          <h3>Limits per customer</h3>
+          <p>A limit for each person, or one store-wide limit for everybody. Near-limit, at-limit and over-limit flags, by word and icon, never colour alone.</p>
+        </div>
+        <div class="feat">
+          <h3>Oldest-first settlement</h3>
+          <p>A bayad pays down the oldest open utang, the way a listahan is settled. What is left is what gets aged, line by line.</p>
+        </div>
+        <div class="feat">
+          <h3>Aging in paydays</h3>
+          <p>0&ndash;7, 8&ndash;15, 16&ndash;30, 31&ndash;60, 61+ days, per customer and for the whole store, with the overdue and past-stop totals.</p>
+        </div>
+        <div class="feat">
+          <h3>Reminders you send</h3>
+          <p>Tagalog, English or Cebuano, naming the balance, the oldest date and your GCash details. Copy, share, edit &mdash; then send it yourself.</p>
+        </div>
+        <div class="feat">
+          <h3>A reminder gap</h3>
+          <p>Nobody appears on the remind-today list twice in three days, so the app never nudges you into chasing the same person every morning.</p>
+        </div>
+        <div class="feat">
+          <h3>Bad debt counted, not lost</h3>
+          <p>Writing off a balance records a write-off line and puts the customer on hold. The amount shows under &ldquo;Written off&rdquo; instead of quietly vanishing.</p>
+        </div>
+        <div class="feat">
+          <h3>Exact centavos</h3>
+          <p>Every amount is a whole number of centavos from the keypad to the CSV. No floating-point money anywhere, so a long listahan adds up to the centavo.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> There is <strong>no cloud sync and no backend</strong>. The book lives on one phone, so it cannot be opened on a second phone, two people cannot keep it at once, and there is <strong>no automatic backup</strong> &mdash; if the phone is lost, wiped or reset, the book goes with it. The manual CSV export is the only backup, and you have to remember to take it.</p>
+        <p>It <strong>does not connect to GCash</strong>, or to any payment system. It cannot see whether a customer has paid; you record the bayad yourself when the money arrives. The collect request is text you send from your own chat app, under your own name &mdash; the app has no messaging permission and no internet access of its own.</p>
+        <p>The verdicts are <strong>your store&rsquo;s policy applied consistently</strong>, not a credit score and not a prediction. There is no scoring model, no data about the customer beyond what you typed, and no claim that CAREFUL means anything about the person. Nothing is ever locked: you can save a line the app called NO, because you know who is standing in front of you.</p>
+        <p>It is <strong>not an accounting package</strong>: no interest, no penalties, no inventory, no sales ledger, no VAT, no BIR forms, no payroll. It records what you are owed and how old it is.</p>
+        <p>The thresholds that ship with it &mdash; a ₱500 limit, 15-day terms, a 30-day stop line, an 80% warning &mdash; are <strong>starting points, not rules from anywhere</strong>. Set them to your own. And where this page says <em>check current rules</em>, do: regulations change, and this is a tool, not advice.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

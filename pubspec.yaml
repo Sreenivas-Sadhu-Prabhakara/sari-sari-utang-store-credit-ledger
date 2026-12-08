@@ -1,0 +1,31 @@
+name: utang_ledger
+description: "Sari-sari utang (store-credit) ledger: credit limits, aging, GCash collect reminders and a safe-to-extend check. Offline, on-device, no account."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.6
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # Roboto ships inside the app so the web build never fetches a font from a
+  # CDN: the tool makes no outbound network calls on any platform.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
